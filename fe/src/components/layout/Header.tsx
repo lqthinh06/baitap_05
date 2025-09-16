@@ -1,8 +1,15 @@
 import { Search, ShoppingCart, User, Heart, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuthStore } from "@/stores/useAuth.stores";
+import UserMenu from "@/components/auth/UserMenu";
 
 const Header = () => {
+  const navigate = useNavigate();
+  const data = useAuthStore((s) => s.data);
+  const isAuthed = Boolean(data?.accessToken);
+
   return (
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
       <div className="container mx-auto px-4">
@@ -12,7 +19,10 @@ const Header = () => {
             <Button variant="ghost" size="icon" className="md:hidden">
               <Menu className="h-5 w-5" />
             </Button>
-            <h1 className="text-2xl font-bold bg-gradient-primary bg-clip-text text-transparent">
+            <h1
+              className="text-2xl font-bold bg-gradient-primary bg-clip-text text-transparent cursor-pointer"
+              onClick={() => navigate("/")}
+            >
               ShopVN
             </h1>
           </div>
@@ -31,15 +41,23 @@ const Header = () => {
             <Button variant="ghost" size="icon" className="relative">
               <Heart className="h-5 w-5" />
             </Button>
+
             <Button variant="ghost" size="icon" className="relative">
               <ShoppingCart className="h-5 w-5" />
               <span className="absolute -top-1 -right-1 h-5 w-5 bg-primary text-primary-foreground text-xs rounded-full flex items-center justify-center">
                 3
               </span>
             </Button>
-            <Button variant="ghost" size="icon">
-              <User className="h-5 w-5" />
-            </Button>
+
+            {isAuthed ? (
+              <UserMenu />
+            ) : (
+              <Link to="/login">
+                <Button variant="ghost" size="icon">
+                  <User className="h-5 w-5" />
+                </Button>
+              </Link>
+            )}
           </div>
         </div>
 

@@ -33,15 +33,6 @@ const Index = () => {
           <div className="flex-1">
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-xl font-semibold">Sản phẩm nổi bật</h2>
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <span>Sắp xếp:</span>
-                <select aria-label="Sắp xếp sản phẩm" className="border border-border rounded px-2 py-1 bg-background">
-                  <option>Phổ biến</option>
-                  <option>Giá thấp đến cao</option>
-                  <option>Giá cao đến thấp</option>
-                  <option>Mới nhất</option>
-                </select>
-              </div>
             </div>
             <ProductGrid />
           </div>

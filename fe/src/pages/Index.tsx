@@ -5,6 +5,7 @@ import SignUpForm from "@/components/auth/SignUpForm";
 import ForgotPasswordForm from "@/components/auth/ForgotPasswordForm";
 import OTPVerificationForm from "@/components/auth/OTPVerificationForm";
 
+
 type AuthView = "login" | "signup" | "forgot-password" | "signup-otp" | "forgot-otp";
 
 const Index = () => {
